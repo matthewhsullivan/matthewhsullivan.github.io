@@ -1,0 +1,33 @@
+/* Mockup B: light minimal. White everywhere, navy type, big headshot, lots of air. */
+:root { --navy: #0B1F3A; --accent: #1F4C99; }
+.mock-b .hero { background: var(--paper); color: var(--ink); padding-top: clamp(56px, 9vw, 120px); }
+@media (min-width: 821px) { .mock-b .hero-in { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); } }
+.mock-b .headshot { order: -1; justify-self: start; width: min(100%, 420px); }
+.mock-b .headshot img { border-radius: 28px; box-shadow: var(--shadow); }
+.mock-b .hero h1 { color: var(--ink); font-weight: 600; letter-spacing: -.04em; }
+.mock-b .hero .kicker, .mock-b .hero .sub, .mock-b .status { color: var(--ink-soft); }
+.mock-b .hero .lede { color: var(--ink); }
+.mock-b .btn { background: var(--navy); color: #fff; }
+.mock-b .btn:hover { background: #163056; }
+.mock-b .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.mock-b .btn-ghost:hover { border-color: var(--ink); background: transparent; }
+.mock-b .facts { border-top-color: var(--line); }
+.mock-b .facts strong { color: var(--ink); }
+.mock-b .facts span { color: var(--ink-soft); }
+.mock-b .sec { padding: clamp(72px, 10vw, 128px) 0; }
+.mock-b .sec-alt { background: var(--paper); border-top: 1px solid var(--line); }
+.mock-b h2 { font-weight: 600; letter-spacing: -.035em; }
+.mock-b .contact { background: var(--paper-2); color: var(--ink); }
+.mock-b .contact h2 { color: var(--ink); }
+.mock-b .contact p { color: var(--ink-soft); }
+.mock-b .touch-icons a { color: var(--ink); border-color: var(--line); background: var(--paper); }
+.mock-b .touch-icons a:hover { border-color: var(--ink); background: var(--paper); }
+.mock-b .touch-mail .addr { color: var(--ink); }
+.mock-b .copy { color: var(--ink); border-color: var(--line); }
+.mock-b .foot { background: var(--paper-2); color: var(--ink-soft); border-top-color: var(--line); }
+.mock-b .foot a { color: var(--accent); }
+@media (prefers-color-scheme: dark) {
+  .mock-b .btn { background: var(--on-navy); color: var(--navy); }
+  .mock-b .btn:hover { background: #fff; }
+}
+@media (max-width: 820px) { .mock-b .headshot { width: 160px; } .mock-b .headshot img { border-radius: 50%; } }

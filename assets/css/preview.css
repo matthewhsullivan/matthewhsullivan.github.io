@@ -293,3 +293,13 @@ h2 { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 700; }
 .fade.in { opacity: 1; translate: 0 0; }
 @media (prefers-reduced-motion: reduce) { .fade { opacity: 1; translate: none; transition: none; } }
 @media (max-width: 420px) { .top nav a { padding: 8px 9px; font-size: .88rem; } .top nav ul { gap: 0; } }
+
+/* mockup switcher (test pages only) */
+.mock-switch { position: fixed; left: 50%; bottom: 16px; translate: -50% 0; z-index: 60; display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px;
+  background: rgba(13, 22, 38, .88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); font: 600 .8rem/1 var(--f-body); }
+.mock-switch span { color: #9FB0C8; padding: 0 8px 0 10px; letter-spacing: .08em; text-transform: uppercase; font-size: .7rem; }
+.mock-switch a { color: #E6EBF2; text-decoration: none; padding: 9px 12px; border-radius: 999px; white-space: nowrap; }
+.mock-switch a:hover { background: rgba(255,255,255,.1); }
+.mock-switch a[aria-current] { background: #fff; color: #0D1626; }
+@media (max-width: 420px) { .mock-switch span { display: none; } .mock-switch a { padding: 9px 10px; } }
+.foot { padding-bottom: 64px; }
