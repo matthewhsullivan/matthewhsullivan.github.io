@@ -58,3 +58,7 @@ body.mock-g { --paper:#F5F9FE; --paper-2:#E8F1FB; --line:#D3E2F3; --accent:#2F68
 .mock-g .row-badge { background: #E1EDFB; color: var(--accent); }
 .mock-g .proj-group .group-h { color: var(--accent); }
 @media (max-width: 820px) { .g-folders { grid-template-columns: minmax(0, 1fr); } .g-folder { height: 140px; } }
+/* cream background, blue accents */
+body.mock-g { --paper:#FAF6EE; --paper-2:#F2EBDD; --line:#E4DAC8; }
+.mock-g .top { background: color-mix(in srgb, #FAF6EE 90%, transparent); }
+.mock-g .phone-tabs button:not(.on), .mock-g .tools li, .mock-g .side { background: #FFFDF8; }
