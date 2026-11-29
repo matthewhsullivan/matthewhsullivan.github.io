@@ -156,7 +156,7 @@
 
 // Highlight the section you're reading in the top menu.
 (function () {
-  var links = Array.prototype.slice.call(document.querySelectorAll('.top nav a'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.top nav a[href^="#"]'));
   if (!links.length || !('IntersectionObserver' in window)) return;
   var map = {};
   links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) map[s.id] = a; });

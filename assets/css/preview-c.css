@@ -28,3 +28,5 @@
 .mock-c .foot { background: var(--navy); }
 .mock-c .foot a { color: var(--accent); }
 .mock-c .cert .shot { background: #fff; }
+.mock-c .page-head { background: radial-gradient(90% 120% at 80% 0%, #10264A 0%, #050D1A 70%); }
+.mock-c .page-head h1::before { content: ""; display: block; width: 44px; height: 2px; background: var(--accent); margin-bottom: 18px; }
