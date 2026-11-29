@@ -21,13 +21,13 @@ Repo setting this depends on: **Settings → Pages → Source = GitHub Actions**
 
 | What | Where |
 |---|---|
-| Homepage | `index.html` |
-| Project write-ups | `work.html` (one `<article class="case">` per project) |
-| Full résumé | `experience.html` |
-| About | `about.html` |
+| Homepage, featured KSA work, and Experience (every role and project) | `index.html` (one `<details class="proj">` per role or project) |
+| About, tools, certifications | `about.html` |
+| Photos and the camera | `gallery.html` |
+| Old addresses (redirects) | `work.html`, `experience.html`, `photography.html` |
 | Colors, fonts, layout | `assets/css/site.css` (tokens at the top) |
 | Photos / videos / résumé PDF | `assets/img`, `assets/video`, `assets/docs` |
 
-To add a project, copy an existing `<article class="case">` block in `work.html`, give it a new `id`, and add a link to the list at the top of the page.
+To add a project, copy an existing `<details class="proj">` block in the Experience section of `index.html` and give it a new `id`.
 
 Keep videos under ~10 MB (720×1280 H.264 MP4 works well) so pages stay fast.
