@@ -197,3 +197,5 @@
   .acct-shots { --n: 2 !important; gap: 12px; }
   .acct-one .acct-shots { --n: 1 !important; }
 }
+.story-hero { margin: 16px 0 0; }
+.story-hero img { width: 100%; display: block; border-radius: 16px; border: 1px solid var(--line); }
