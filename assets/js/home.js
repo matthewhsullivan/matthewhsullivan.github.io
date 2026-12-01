@@ -20,6 +20,10 @@
     if (!a) return;
     if (openStory(a.getAttribute('data-story'), true)) e.preventDefault();
   });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('dialog.story a[href^="#"]:not([data-story])');
+    if (a) { var d = a.closest('dialog'); if (d && d.open) d.close(); }
+  });
   document.querySelectorAll('dialog.story').forEach(function (d) {
     d.querySelector('.story-x').addEventListener('click', function () { d.close(); });
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
