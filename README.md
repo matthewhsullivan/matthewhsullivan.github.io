@@ -21,13 +21,16 @@ Repo setting this depends on: **Settings → Pages → Source = GitHub Actions**
 
 | What | Where |
 |---|---|
-| Homepage, featured KSA work, and Experience (every role and project) | `index.html` (one `<details class="proj">` per role or project) |
-| About, tools, certifications | `about.html` |
+| Everything except photos: hero, highlights, work cards, experience timeline, certifications, skills, about, contact | `index.html` |
+| Each project's full story (opens in a pop-up from its card) | `index.html`, the `<dialog class="story" id="story-…">` blocks near the end |
 | Photos and the camera | `gallery.html` |
-| Old addresses (redirects) | `work.html`, `experience.html`, `photography.html` |
-| Colors, fonts, layout | `assets/css/site.css` (tokens at the top) |
+| Old addresses (redirects) | `about.html`, `work.html`, `experience.html`, `photography.html` |
+| Colors, fonts, base layout | `assets/css/site.css` (tokens at the top) |
+| Homepage layout (cards, timeline, skills, pop-ups) | `assets/css/home.css`, `assets/js/home.js` |
 | Photos / videos / résumé PDF | `assets/img`, `assets/video`, `assets/docs` |
 
-To add a project, copy an existing `<details class="proj">` block in the Experience section of `index.html` and give it a new `id`.
+Links like `/#brazil` open that project's full story directly.
+
+To add a project, copy an existing work card (`<article class="case">`) and its matching `<dialog class="story">`, and give both a new id.
 
 Keep videos under ~10 MB (720×1280 H.264 MP4 works well) so pages stay fast.
