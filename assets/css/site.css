@@ -392,3 +392,13 @@ body.mock-g { --paper:#FAF6EE; --paper-2:#F2EBDD; --line:#E4DAC8; }
   .mock-g .proj-group { background: #0F1726; }
   .mock-g .contact, .mock-g .page-head, .mock-g .foot { background: #0A1220; }
 }
+
+/* gallery groups */
+.pg-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.pg-jump a { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 600; font-size: .88rem; background: var(--paper); }
+.pg-jump a span { color: var(--ink-soft); font-weight: 500; margin-left: 4px; }
+.pg-jump a:hover { border-color: var(--accent); color: var(--accent); }
+.pg-group { padding-top: clamp(28px, 4vw, 44px); scroll-margin-top: 80px; }
+.pg-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; border-top: 1px solid var(--line); padding-top: 18px; margin-bottom: 18px; }
+.pg-head h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 0; }
+.pg-head p { margin: 0; color: var(--ink-soft); max-width: 52ch; font-size: .95rem; }
