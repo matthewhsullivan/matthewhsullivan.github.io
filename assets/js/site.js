@@ -85,22 +85,66 @@
   });
 })();
 
-// Homepage phone: switch between the KSA reels.
+// Homepage phone: a reel feed you scroll like a real phone. The reel in view plays; the others pause.
 (function () {
-  var v = document.getElementById('phone-video');
-  if (!v) return;
+  var feed = document.querySelector('.reel-feed');
+  if (!feed) return;
+  var slides = Array.prototype.slice.call(feed.querySelectorAll('.reel-slide'));
+  var vids = slides.map(function (s) { return s.querySelector('video'); });
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.phone-tabs button'));
-  tabs.forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (b.classList.contains('on')) return;
-      tabs.forEach(function (t) { t.classList.remove('on'); t.setAttribute('aria-pressed', 'false'); });
-      b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
-      v.pause();
-      v.setAttribute('poster', b.getAttribute('data-poster'));
-      v.querySelector('source').setAttribute('src', b.getAttribute('data-src'));
-      v.setAttribute('aria-label', 'KSA promo video: ' + b.getAttribute('data-label'));
-      v.load();
+  var soundBtn = document.querySelector('.reel-sound');
+  var cur = 0, onScreen = false, sound = false;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setTabs(n) {
+    tabs.forEach(function (t, k) { var on = k === n; t.classList.toggle('on', on); t.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  function sync() {
+    vids.forEach(function (v, k) {
+      if (k === cur && onScreen && !reduce) {
+        if (v.preload !== 'auto') v.preload = 'auto';
+        v.muted = !sound;
+        var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+      } else { v.pause(); }
     });
+    var next = vids[cur + 1]; if (next && next.preload === 'none') next.preload = 'metadata';
+  }
+  function go(n) { feed.scrollTo({ top: n * feed.clientHeight, behavior: reduce ? 'auto' : 'smooth' }); }
+  if ('IntersectionObserver' in window) {
+    var slideIO = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (e.isIntersecting) { cur = slides.indexOf(e.target); setTabs(cur); sync(); }
+      });
+    }, { root: feed, threshold: 0.6 });
+    slides.forEach(function (s) { slideIO.observe(s); });
+    new IntersectionObserver(function (en) { onScreen = en[0].isIntersecting; sync(); }, { threshold: 0.35 }).observe(feed);
+  }
+  tabs.forEach(function (t, k) { t.addEventListener('click', function () { go(k); }); });
+  // Mouse wheel / trackpad: one flick = one reel, like a phone. At either end, the page scrolls as normal.
+  var acc = 0, lock = 0;
+  feed.addEventListener('wheel', function (e) {
+    var dir = e.deltaY > 0 ? 1 : -1;
+    var target = cur + dir;
+    if (target < 0 || target >= slides.length) return;
+    e.preventDefault();
+    if (Date.now() < lock) return;
+    acc += e.deltaY;
+    if (Math.abs(acc) > 25) { acc = 0; lock = Date.now() + 650; cur = target; setTabs(cur); go(cur); }
+  }, { passive: false });
+  feed.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); go(Math.min(cur + 1, slides.length - 1)); }
+    if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); go(Math.max(cur - 1, 0)); }
+  });
+  function toggleSound() {
+    sound = !sound;
+    soundBtn.setAttribute('aria-pressed', sound ? 'true' : 'false');
+    soundBtn.textContent = sound ? 'Sound on' : 'Tap for sound';
+    sync();
+  }
+  soundBtn.addEventListener('click', toggleSound);
+  // Tapping a reel pauses/plays it, like the apps
+  feed.addEventListener('click', function () {
+    var v = vids[cur]; if (!v) return;
+    if (v.paused) { reduce = false; onScreen = true; sync(); } else v.pause();
   });
 })();
 
