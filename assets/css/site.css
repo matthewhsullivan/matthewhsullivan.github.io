@@ -29,6 +29,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+/* Slightly larger text everywhere (everything is sized in rem, so it all scales together) */
+html { font-size: 112.5%; }
+@media (max-width: 900px) { html { font-size: 106.25%; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.65 var(--f-body); -webkit-font-smoothing: antialiased; }
 img, video, svg { max-width: 100%; }
