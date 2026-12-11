@@ -221,3 +221,4 @@
 .sub-h { font-size: clamp(1.7rem, 3.2vw, 2.3rem); margin: 0 0 8px; }
 .sub-h em { font-style: italic; color: var(--accent); }
 .sub-p { color: var(--ink-soft); margin: 0 0 22px; }
+.story-body ul + p { margin-top: 14px; }
